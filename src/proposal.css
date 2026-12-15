@@ -52,14 +52,15 @@
   font-size: 23px;
   line-height: 1;
 }
-.game-feature-dice {
+.game-feature-logo {
   position: absolute;
-  right: 185px;
-  top: 35px;
-  width: 185px;
-  height: 185px;
-  transform: rotate(14deg);
-  opacity: 0.1;
+  right: 165px;
+  top: 50%;
+  width: 460px;
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0.14;
+  pointer-events: none;
   z-index: -1;
 }
 .game-feature:hover {
@@ -694,10 +695,9 @@
   .game-feature {
     padding: 30px;
   }
-  .game-feature-dice {
-    right: 135px;
-    width: 150px;
-    height: 150px;
+  .game-feature-logo {
+    right: 90px;
+    width: 350px;
   }
 }
 @media (max-width: 600px) {
@@ -726,12 +726,12 @@
     padding: 12px 15px;
     font-size: 12px;
   }
-  .game-feature-dice {
+  .game-feature-logo {
     top: auto;
-    bottom: 14px;
-    right: 12px;
-    width: 120px;
-    height: 120px;
+    bottom: 10px;
+    right: -45px;
+    width: 300px;
+    transform: none;
   }
   .proposal-page {
     padding-top: 20px;

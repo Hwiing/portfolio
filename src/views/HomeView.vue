@@ -5,6 +5,7 @@ import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard.vue";
 
 const route = useRoute();
+const baseUrl = import.meta.env.BASE_URL;
 const query = computed(() =>
   typeof route.query.q === "string" ? route.query.q.trim() : "",
 );
@@ -38,29 +39,14 @@ const showGameProposal = computed(
         <span class="game-feature-action"
           >제안서 보기 <span aria-hidden="true">↗</span></span
         >
-        <svg
-          class="game-feature-dice"
-          viewBox="0 0 120 120"
-          fill="none"
+        <img
+          class="game-feature-logo"
+          :src="`${baseUrl}service-assets/modoo-marble/logo.webp`"
+          width="758"
+          height="291"
+          alt=""
           aria-hidden="true"
-        >
-          <rect
-            x="17"
-            y="17"
-            width="86"
-            height="86"
-            rx="19"
-            stroke="currentColor"
-            stroke-width="2"
-          />
-          <g fill="currentColor">
-            <circle cx="39" cy="39" r="6" />
-            <circle cx="81" cy="39" r="6" />
-            <circle cx="60" cy="60" r="6" />
-            <circle cx="39" cy="81" r="6" />
-            <circle cx="81" cy="81" r="6" />
-          </g>
-        </svg>
+        />
       </RouterLink>
     </section>
     <section class="projects-section" aria-labelledby="projects-title">
