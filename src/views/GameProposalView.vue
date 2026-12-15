@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import {
+  rankingSample,
+  durationBuckets,
+  leagueSeconds,
+  leagueSample,
+  detailedMatches,
+} from "../data/gameObservations";
+import {
   cosmeticCategories,
   observedSkillExamples,
   skillCounterChain,
@@ -127,78 +134,169 @@ onUnmounted(() => observer?.disconnect());
           aria-labelledby="diagnosis-title"
         >
           <div class="proposal-sheet-meta">
-            <span>02 · 현황 진단과 문제 정의</span>
+            <span>02 · 경기 표본 분석과 문제 정의</span>
           </div>
           <h2 id="diagnosis-title">
-            복잡한 상성과 성능 경쟁이<br />복귀 유저의 적응을 어렵게 만듭니다.
+            연속 20경기 중 절반이<br />60초 안에 끝났습니다.
           </h2>
           <div class="proposal-observations">
-            <div><strong>3.4점</strong><span>구글플레이 평점</span></div>
             <div>
-              <strong>21단계</strong><span>커뮤니티에서 정리한 상성 구조</span>
+              <strong>{{ rankingSample.meanSeconds }}초</strong
+              ><span>연속 20경기 평균 시간</span>
             </div>
-            <div><strong>50초</strong><span>초반 파산 경기 사례</span></div>
+            <div>
+              <strong
+                >{{
+                  (rankingSample.within60 / rankingSample.games) * 100
+                }}%</strong
+              ><span>60초 이내 종료 · 10/20경기</span>
+            </div>
+            <div>
+              <strong
+                >{{
+                  (rankingSample.within120 / rankingSample.games) * 100
+                }}%</strong
+              ><span>120초 이내 종료 · 17/20경기</span>
+            </div>
           </div>
-          <ol
-            class="proposal-skill-chain"
-            aria-label="커뮤니티에 정리된 21단계 스킬 상성"
-          >
-            <li v-for="(skill, index) in skillCounterChain" :key="skill">
-              <span>{{ skill }}</span><span
-                v-if="index < skillCounterChain.length - 1"
-                aria-hidden="true"
-                >→</span
+          <div class="proposal-two-col proposal-match-analysis">
+            <div>
+              <h3>연속 20경기 종료 시간</h3>
+              <div
+                class="match-duration-bar"
+                role="img"
+                aria-label="20경기 중 60초 이하 10경기, 60초 초과 120초 이하 7경기, 120초 초과 3경기"
               >
-            </li>
-          </ol>
-          <div
-            class="proposal-table-scroll"
-            role="region"
-            aria-label="스킬 발동 확률과 옵션 획득 확률"
-            tabindex="0"
-          >
-            <table class="proposal-table">
-              <caption>
-                S[S~S+공격] 영광의 빛 옵션 예시
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">스킬 효과</th>
-                  <th scope="col">전투 중 발동 확률</th>
-                  <th scope="col">해당 옵션 획득 확률</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="skill in observedSkillExamples" :key="skill.trigger">
-                  <th scope="row">{{ skill.trigger }}</th>
-                  <td>
-                    <strong>{{ skill.activation }}</strong>
-                  </td>
-                  <td>{{ skill.acquisition }}</td>
-                </tr>
-              </tbody>
-            </table>
+                <span
+                  v-for="bucket in durationBuckets"
+                  :key="bucket.label"
+                  :style="{
+                    width: (bucket.count / rankingSample.games) * 100 + '%',
+                    background: bucket.color,
+                  }"
+                  >{{ bucket.count }}경기</span
+                >
+              </div>
+              <ul class="match-duration-legend">
+                <li v-for="bucket in durationBuckets" :key="bucket.label">
+                  <span
+                    class="curve-dot"
+                    :style="{ background: bucket.color }"
+                  /><span>{{ bucket.label }}</span
+                  ><strong>{{ bucket.count }}경기</strong>
+                </li>
+              </ul>
+              <p class="match-duration-summary">
+                중앙값 {{ rankingSample.medianSeconds }}초<br />최단 약
+                {{ rankingSample.minSeconds }}초 · 최장
+                {{ rankingSample.maxSeconds }}초
+              </p>
+              <div class="league-sample-panel">
+                <h3>추가 리그 4경기</h3>
+                <div class="league-sample-times">
+                  <span v-for="(seconds, index) in leagueSeconds" :key="index"
+                    >{{ index + 1 }}경기<strong>{{ seconds }}초</strong></span
+                  >
+                </div>
+                <p>
+                  평균 {{ leagueSample.meanSeconds.toFixed(1) }}초 · 중앙값
+                  {{ leagueSample.medianSeconds }}초
+                </p>
+              </div>
+            </div>
+            <div>
+              <h3>화면 분석 3경기</h3>
+              <div class="proposal-match-cases">
+                <div v-for="match in detailedMatches" :key="match.id">
+                  <h4>{{ match.matchup }}</h4>
+                  <p class="match-case-meta">
+                    잔여 {{ match.remainingTurns }}턴 · {{ match.duration }} ·
+                    {{ match.outcome }}
+                  </p>
+                  <strong>{{ match.amount }}</strong>
+                  <p>{{ match.detail }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proposal-observation-insight">
+            <h3>턴 수와 체감 플레이 시간은 달랐습니다.</h3>
+            <p>
+              잔여 12턴에 끝난 경기도 3분이 걸렸습니다. 빠른 파산을 줄이는 것과
+              함께, 직접 조작할 기회와 스킬 연출을 기다리는 시간을 나누어
+              살펴봐야 한다고 생각했습니다.
+            </p>
           </div>
           <div class="proposal-two-col proposal-mini-panels">
             <div>
-              <h3>전략을 시도하기 전에 끝나는 경기</h3>
+              <h3>복귀 유저의 이해 부담</h3>
               <p>
-                내장 행운아이템, 전용 스킬, 성능 코스튬이 중첩되며 한 번의
-                이동이 건설과 끌어당김으로 이어집니다. 천사카드까지 무력화되면,
-                시작금 1,000만 경기에서 3억 통행료로 파산하는 사례처럼 복귀
-                유저가 대응할 여지가 줄어듭니다.
+                10년 만에 복귀한 유저는 강제이동 방어와 출혈 같은 스킬 설명부터
+                이해하는 데 어려움을 겪었습니다. 맵을 여러 바퀴 돌면서도 땅을
+                사지 못한 장면은 보상 지급과 실제 적응이 다른 문제임을
+                보여줍니다.
               </p>
             </div>
             <div>
-              <h3>짧은 성능 수명과 반복 결제 부담</h3>
+              <h3>게임 외부에도 전달되는 복잡성</h3>
               <p>
-                캐릭터와 성능 코스튬 완성에 4~6만 다이아를 쓰더라도, 1티어로
-                활용하는 기간이 3~4개월에 그치는 사례가 있습니다. 메타에서
-                밀려난 카드와 중복 아이템을 성능 강화 외의 가치로 전환할 방법이
-                필요하다고 생각했습니다.
+                연쇄 카운터를 풍자한 34초 영상이 354만 조회로 확산됐습니다. 복귀
+                유저에게는 새 아이템을 주는 것뿐 아니라, 어떤 상황에서 무엇을
+                선택할 수 있는지 이해시키는 과정도 필요합니다.
               </p>
             </div>
           </div>
+          <details class="proposal-observation-details">
+            <summary>기존 스킬·과금 구조 보기</summary>
+            <ol
+              class="proposal-skill-chain"
+              aria-label="커뮤니티에 정리된 21단계 스킬 상성"
+            >
+              <li v-for="(skill, index) in skillCounterChain" :key="skill">
+                <span>{{ skill }}</span><span
+                  v-if="index < skillCounterChain.length - 1"
+                  aria-hidden="true"
+                  >→</span
+                >
+              </li>
+            </ol>
+            <div
+              class="proposal-table-scroll"
+              role="region"
+              aria-label="스킬 발동 확률과 옵션 획득 확률"
+              tabindex="0"
+            >
+              <table class="proposal-table">
+                <caption>
+                  S[S~S+공격] 영광의 빛 옵션 예시
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">스킬 효과</th>
+                    <th scope="col">전투 중 발동 확률</th>
+                    <th scope="col">해당 옵션 획득 확률</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="skill in observedSkillExamples"
+                    :key="skill.trigger"
+                  >
+                    <th scope="row">{{ skill.trigger }}</th>
+                    <td>
+                      <strong>{{ skill.activation }}</strong>
+                    </td>
+                    <td>{{ skill.acquisition }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              캐릭터와 성능 코스튬 완성에 4~6만 다이아를 투자해도, 메타 교체로
+              활용 기간이 짧아지는 사례가 있습니다. 구형 카드와 중복 아이템을
+              성능 강화 외의 가치로 전환할 방법도 함께 제안했습니다.
+            </p>
+          </details>
         </section>
 
         <section
@@ -365,8 +463,8 @@ onUnmounted(() => observer?.disconnect());
               <h3>초반 플레이 기회 확대</h3>
               <p>
                 90% 스킬은 9%에서 시작하고, 최상위 등급도 5턴에는 29.9%로
-                제한됩니다. 연쇄 발동을 줄여 주사위와 땅 운영으로 대응할 기회를
-                늘리고자 합니다.
+                제한됩니다. 연쇄 발동을 줄여 대응 기회를 늘리고, 연출 대기만
+                길어지지 않는지 함께 확인합니다.
               </p>
             </div>
             <div>
@@ -524,12 +622,12 @@ onUnmounted(() => observer?.disconnect());
           >
             <table class="proposal-table proposal-kpi-table">
               <caption>
-                기준치와 목표는 가정이며, 실제 시즌 평균을 기준으로 조정합니다.
+                경기 지표는 영상 표본 집계, 잔존율·매출 목표는 설계 가정입니다.
               </caption>
               <thead>
                 <tr>
                   <th scope="col">핵심 지표</th>
-                  <th scope="col">기준 · 가정</th>
+                  <th scope="col">기준</th>
                   <th scope="col">목표</th>
                   <th scope="col">기대 효과</th>
                 </tr>
@@ -551,13 +649,15 @@ onUnmounted(() => observer?.disconnect());
               <h3>A/B 테스트</h3>
               <p>
                 복귀 유저를 기존 경험과 시즌 모드 진입 경험으로 나누고, 결제
-                이력과 복귀 시점의 차이를 고려해 비교합니다. D7을 우선 확인하고
-                D30까지 추적합니다.
+                이력과 복귀 시점의 차이를 고려해 비교합니다. 초반 파산과 직접
+                조작 시간도 함께 측정하고, D7·D30 잔존율로 이어지는지
+                확인합니다.
               </p>
             </div>
             <div>
               <h3>확대 여부 판단</h3>
               <p>
+                경기 시간이 길어졌다는 이유만으로 개선으로 판단하지 않습니다.
                 일반 모드 ARPPU가 기존의 95% 미만이면 확대를 보류합니다. 결제자
                 수와 전체 매출, 거래소 시세와 재화 잔고도 함께 살펴봅니다.
               </p>
@@ -583,7 +683,7 @@ onUnmounted(() => observer?.disconnect());
           <ol class="proposal-flow data-flow">
             <li>
               <h3>데이터 수집</h3>
-              <p>턴·발동·승패 기록<br />거래 가격·수량·계정 기록</p>
+              <p>턴·발동·승패 기록<br />조작·연출 시간과 거래 기록</p>
             </li>
             <li>
               <h3>분석 · 모델링</h3>
@@ -598,9 +698,8 @@ onUnmounted(() => observer?.disconnect());
             <div>
               <h3>밸런스 조정</h3>
               <p>
-                등급별 승률과 종료 턴을 분석해 특정 아이템에 유리한 구조가
-                있는지 확인합니다. 결과는 다음 시즌의 복리 계수 조정에
-                반영합니다.
+                등급별 승률과 종료 턴, 직접 조작 시간과 연출 대기를 함께
+                분석합니다. 결과는 다음 시즌의 복리 계수 조정에 반영합니다.
               </p>
             </div>
             <div>

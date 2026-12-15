@@ -73,6 +73,18 @@ export const probabilityTiers = [
 
 export const proposalKpis = [
   {
+    name: "평균 경기 시간 · 20경기 표본",
+    before: "77.3초",
+    target: "적정 범위 CBT 검증",
+    reason: "플레이 기회와 연출 대기를 함께 관리",
+  },
+  {
+    name: "60초 이내 종료 · 20경기 표본",
+    before: "50% · 10/20경기",
+    target: "종료 원인별 개선",
+    reason: "초반 파산 감소와 직접 조작 기회 확인",
+  },
+  {
     name: "복귀 유저 D7 잔존율",
     before: "약 12%",
     target: "16–19%",
@@ -154,7 +166,7 @@ export const roadmap = [
     month: "01",
     title: "신규 시즌 테마 CBT",
     desc: "기존 시즌 서버에서 복리 확률 규칙을 시험하고, 초반 종료율과 기존 시즌 대비 잔존율을 비교합니다.",
-    metric: "D1 · D7 잔존율 / 1–2턴 종료율",
+    metric: "D7 잔존율 / 초반 파산 / 직접 조작 시간",
   },
   {
     month: "02",
