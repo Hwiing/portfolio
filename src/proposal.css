@@ -654,6 +654,63 @@
   font-size: 11px;
   color: #75674c;
 }
+.proposal-observations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.proposal-observations > div {
+  padding: 18px;
+  background: var(--accent-soft);
+  border-top: 3px solid var(--accent);
+}
+.proposal-observations strong {
+  display: block;
+  font:
+    700 27px Arial,
+    sans-serif;
+  color: #725500;
+  margin-bottom: 9px;
+}
+.proposal-observations span {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.proposal-skill-chain {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 0;
+  margin: 0 0 26px;
+  list-style: none;
+}
+.proposal-skill-chain li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 48px;
+  padding: 8px 5px;
+  background: #f7f5ee;
+  border: 1px solid #e7dfca;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.proposal-skill-chain li > span + span {
+  position: absolute;
+  right: -12px;
+  color: #947222;
+}
+.proposal-skill-chain li:nth-child(7n) > span + span {
+  display: none;
+}
+.proposal-comparison-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 @media (max-width: 1150px) {
   .proposal-layout {
     grid-template-columns: 135px minmax(0, 1fr);
@@ -701,6 +758,30 @@
   }
 }
 @media (max-width: 600px) {
+  .proposal-observations {
+    gap: 7px;
+  }
+  .proposal-observations > div {
+    padding: 13px 9px;
+  }
+  .proposal-observations strong {
+    font-size: 23px;
+  }
+  .proposal-observations span {
+    font-size: 10px;
+  }
+  .proposal-skill-chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .proposal-skill-chain li:nth-child(7n) > span + span {
+    display: block;
+  }
+  .proposal-skill-chain li:nth-child(3n) > span + span {
+    display: none;
+  }
+  .proposal-comparison-three {
+    grid-template-columns: 1fr;
+  }
   .game-feature-section {
     padding-top: 23px;
   }

@@ -57,5 +57,5 @@ npm run preview
 
 네이버 마루부리 Regular·Bold 원본 WOFF2를 `public/fonts/`에서 제공합니다. [원 배포처](https://hangeul.naver.com/font), [라이선스](public/fonts/OFL.txt). 기존 `maruburi.zip`은 보존하고 Git에서 제외했습니다.
 - `src/views/GameProposalView.vue`: 모두의마블 게임 사업 제안서, 턴별 복리 확률 그래프와 목차 이동.
-- `src/data/gameProposal.ts`: 제안서 KPI·복리 계수·치장·리스크·로드맵 데이터. 내부 실측이 아닌 설계 가정이며 현황 리뷰는 추가 검증 필요.
+- `src/data/gameProposal.ts`: 현황 사례·스킬 확률·KPI·복리 계수·치장·로드맵. 공개 자료 및 사용자 제공 사례와 설계 가정을 구분한 편집 근거는 `docs/game-proposal-evidence.md`에 기록합니다.
 - `src/proposal.css`: 메인 게임 분석서 배너와 반응형 제안서 레이아웃.

@@ -2,6 +2,8 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import {
   cosmeticCategories,
+  observedSkillExamples,
+  skillCounterChain,
   liveRisks,
   probabilityTiers,
   proposalKpis,
@@ -13,9 +15,9 @@ const activeSection = ref("summary");
 const selectedTurn = ref(5);
 const sampleTurns = [1, 3, 5, 8, 12];
 const probability = (turn: number, rate: number) =>
-  Math.min(70, 7 * rate ** (turn - 1));
+  Math.min(90, 9 * rate ** (turn - 1));
 const x = (turn: number) => 54 + ((turn - 1) / 11) * 566;
-const y = (value: number) => 240 - (value / 70) * 210;
+const y = (value: number) => 240 - (value / 90) * 210;
 const curves = computed(() =>
   probabilityTiers.map((tier) => ({
     ...tier,
@@ -87,7 +89,7 @@ onUnmounted(() => observer?.disconnect());
             모두의마블<br />복귀 유저 잔존율 개선 제안
           </h1>
           <h2 class="proposal-formal-title">
-            시즌제 밸런스 모드와 제한적 치장 거래소 도입을 중심으로
+            기존 시즌 서버 개선과 순수 치장 경제 확장을 중심으로
           </h2>
           <p class="proposal-lead">
             복귀 유저가 게임에 적응할 시간을 확보하고, 성능 뽑기 외에도 결제할
@@ -98,8 +100,8 @@ onUnmounted(() => observer?.disconnect());
             <div>
               <h3>복귀 유저의 적응</h3>
               <p>
-                초반 발동 확률을 낮춘 시즌 모드를 별도로 운영해, 복귀 유저가 한
-                판을 충분히 경험하도록 합니다.
+                기존 시즌 서버에 복리 확률 테마를 추가해, 보유 아이템을
+                활용하면서 초반에 전략을 시도할 시간을 확보합니다.
               </p>
             </div>
             <div>
@@ -112,15 +114,11 @@ onUnmounted(() => observer?.disconnect());
             <div>
               <h3>기존 자산의 가치 유지</h3>
               <p>
-                일반 모드와 랭킹전은 유지하고, 신규 모드가 기존 매출에 미치는
+                일반 모드와 랭킹전은 유지하고, 제안 시즌이 기존 매출에 미치는
                 영향을 함께 확인합니다.
               </p>
             </div>
           </div>
-          <p class="proposal-note">
-            현황은 검증할 가설이며, 수치와 목표는 내부 실측이 아닌 설계
-            예시입니다.
-          </p>
         </section>
 
         <section
@@ -128,45 +126,77 @@ onUnmounted(() => observer?.disconnect());
           class="proposal-sheet"
           aria-labelledby="diagnosis-title"
         >
-          <div class="proposal-sheet-meta"><span>02 · 문제 정의</span></div>
+          <div class="proposal-sheet-meta">
+            <span>02 · 현황 진단과 문제 정의</span>
+          </div>
           <h2 id="diagnosis-title">
-            복귀 보상이 실제 플레이와<br />재접속으로 이어지는지 살펴봐야
-            합니다.
+            복잡한 상성과 성능 경쟁이<br />복귀 유저의 적응을 어렵게 만듭니다.
           </h2>
-          <div class="proposal-two-col">
-            <div class="proposal-panel">
-              <h3>복귀 이후의 이탈 과정</h3>
-              <ol class="proposal-funnel">
-                <li>복귀 · 무료 보상 수령</li>
-                <li>튜토리얼 · 일반 매칭 진입</li>
-                <li class="bottleneck">스펙 격차 · 초반 파산 경험</li>
-                <li>D1–D3 재접속 감소</li>
-              </ol>
+          <div class="proposal-observations">
+            <div><strong>3.4점</strong><span>구글플레이 평점</span></div>
+            <div>
+              <strong>21단계</strong><span>커뮤니티에서 정리한 상성 구조</span>
+            </div>
+            <div><strong>50초</strong><span>초반 파산 경기 사례</span></div>
+          </div>
+          <ol
+            class="proposal-skill-chain"
+            aria-label="커뮤니티에 정리된 21단계 스킬 상성"
+          >
+            <li v-for="(skill, index) in skillCounterChain" :key="skill">
+              <span>{{ skill }}</span><span
+                v-if="index < skillCounterChain.length - 1"
+                aria-hidden="true"
+                >→</span
+              >
+            </li>
+          </ol>
+          <div
+            class="proposal-table-scroll"
+            role="region"
+            aria-label="스킬 발동 확률과 옵션 획득 확률"
+            tabindex="0"
+          >
+            <table class="proposal-table">
+              <caption>
+                S[S~S+공격] 영광의 빛 옵션 예시
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">스킬 효과</th>
+                  <th scope="col">전투 중 발동 확률</th>
+                  <th scope="col">해당 옵션 획득 확률</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="skill in observedSkillExamples" :key="skill.trigger">
+                  <th scope="row">{{ skill.trigger }}</th>
+                  <td>
+                    <strong>{{ skill.activation }}</strong>
+                  </td>
+                  <td>{{ skill.acquisition }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="proposal-two-col proposal-mini-panels">
+            <div>
+              <h3>전략을 시도하기 전에 끝나는 경기</h3>
               <p>
-                최근 6개월 리뷰의 스킬 이해 부담과 초반 파산 언급을 실제 이탈
-                로그와 함께 확인하고자 합니다.
-              </p>
-              <p class="proposal-note">
-                리뷰 표본과 이탈 데이터는 추가 수집이 필요합니다.
+                내장 행운아이템, 전용 스킬, 성능 코스튬이 중첩되며 한 번의
+                이동이 건설과 끌어당김으로 이어집니다. 천사카드까지 무력화되면,
+                시작금 1,000만 경기에서 3억 통행료로 파산하는 사례처럼 복귀
+                유저가 대응할 여지가 줄어듭니다.
               </p>
             </div>
-            <div class="proposal-problem-stack">
-              <div>
-                <h3>초반에 결정되는 승패</h3>
-                <p>
-                  아이템의 연쇄 발동으로 초반에 승패가 결정되면, 복귀 유저는
-                  게임을 이해하거나 전략을 시도할 기회를 얻기 어렵습니다. 선공과
-                  보유 스펙이 종료 턴에 미치는 영향을 확인해야 합니다.
-                </p>
-              </div>
-              <div>
-                <h3>중복 아이템과 과금 피로도</h3>
-                <p>
-                  메타가 바뀔 때마다 성능 아이템을 새로 뽑아야 한다면 반복
-                  결제의 부담이 커질 수 있습니다. 중복 아이템을 다른 가치로
-                  전환할 방법도 필요하다고 생각했습니다.
-                </p>
-              </div>
+            <div>
+              <h3>짧은 성능 수명과 반복 결제 부담</h3>
+              <p>
+                캐릭터와 성능 코스튬 완성에 4~6만 다이아를 쓰더라도, 1티어로
+                활용하는 기간이 3~4개월에 그치는 사례가 있습니다. 메타에서
+                밀려난 카드와 중복 아이템을 성능 강화 외의 가치로 전환할 방법이
+                필요하다고 생각했습니다.
+              </p>
             </div>
           </div>
         </section>
@@ -177,31 +207,44 @@ onUnmounted(() => observer?.disconnect());
           aria-labelledby="balance-title"
         >
           <div class="proposal-sheet-meta">
-            <span>03 · 시즌제 밸런스 모드</span>
+            <span>03 · 기존 시즌 서버 개선</span>
           </div>
           <h2 id="balance-title">
-            기존 모드를 유지하면서,<br />복귀 유저를 위한 시즌 모드를
+            스킬을 없애는 방식에 더해,<br />보유 아이템을 활용하는 시즌을
             제안합니다.
           </h2>
           <p class="proposal-lead">
-            초기 발동 확률은 기존의 1/10로 낮추고, 턴이 지날수록 등급별 계수에
-            따라 높아지도록 설계했습니다. 초반 파산을 줄이면서도 상위 등급의
-            후반 성능은 유지하고자 합니다.
+            2023년 도입된 시즌 서버는 성장 격차를 낮추는 역할을 해왔습니다.
+            2025년 12번째 시즌 ‘운빨순수게임’은 캐릭터 스킬과 행운아이템을
+            적용하지 않았습니다. 접근성은 높지만 보유 자산을 활용하기 어렵다는
+            점에서, 스킬을 유지하되 발동 시점을 늦추는 테마를 제안합니다.
           </p>
-          <div class="proposal-comparison">
+          <div class="proposal-comparison proposal-comparison-three">
             <div>
               <span>일반 모드 · 랭킹전</span
-              ><strong>기존 스펙과 보상 유지</strong>
+              ><strong>기존 스펙·보상 유지</strong>
+              <p>성능 자산과 기존 매출 보호</p>
             </div>
             <div>
-              <span>별도 시즌 모드 · 4–6주 운영</span
-              ><strong>초기 확률 1/10 → 턴별 복리 증가</strong>
+              <span>기존 시즌 · 운빨순수게임</span
+              ><strong>캐릭터 스킬·행템 미적용</strong>
+              <p>성장 격차를 줄인 공통 규칙</p>
+            </div>
+            <div>
+              <span>제안 · 복리 확률 시즌</span
+              ><strong>보유 자산 사용 · 초반 확률 완화</strong>
+              <p>4–6주 단위 신규 테마로 검증</p>
             </div>
           </div>
+          <p class="proposal-lead">
+            보유 캐릭터와 행운아이템을 그대로 사용하되, 초기 발동 확률을 기존의
+            1/10로 낮춥니다. 이후 턴마다 등급별 복리 계수를 적용해 본래 확률까지
+            회복하도록 설계했습니다.
+          </p>
           <div class="proposal-chart-panel">
             <div class="proposal-chart-heading">
               <h3>턴에 따른 발동 확률 시뮬레이션</h3>
-              <span>설계 예시 · 기존 상한 70%</span>
+              <span>설계 예시 · 기존 상한 90%</span>
             </div>
             <svg
               class="probability-chart"
@@ -211,18 +254,18 @@ onUnmounted(() => observer?.disconnect());
             >
               <title id="probability-title">등급별 복리 확률 성장 곡선</title>
               <desc id="probability-desc">
-                1턴 7%에서 시작합니다. 일반 등급은 매 턴 1.15배, 중상위 1.25배,
-                최상위 1.35배 증가하며 70%를 넘지 않습니다. 최상위는 9턴,
-                중상위는 12턴에 70%에 도달합니다.
+                1턴 9%에서 시작합니다. 일반 등급은 매 턴 1.15배, 중상위 1.25배,
+                최상위 1.35배 증가하며 90%를 넘지 않습니다. 최상위는 9턴,
+                중상위는 12턴에 90%에 도달합니다.
               </desc>
-              <g v-for="tick in [0, 20, 40, 60, 70]" :key="tick">
+              <g v-for="tick in [0, 30, 60, 90]" :key="tick">
                 <line
                   x1="54"
                   x2="620"
                   :y1="y(tick)"
                   :y2="y(tick)"
                   stroke="#e6e0d0"
-                  :stroke-dasharray="tick === 70 ? '4 4' : undefined"
+                  :stroke-dasharray="tick === 90 ? '4 4' : undefined"
                 />
                 <text x="42" :y="y(tick) + 4" text-anchor="end">
                   {{ tick }}%
@@ -313,14 +356,28 @@ onUnmounted(() => observer?.disconnect());
               </table>
             </div>
             <p>
-              p(t) = min(70%, 7% × 계수^(t−1)). t는 각 플레이어의 주사위 행동
-              횟수. 상대 턴·추가 행동의 집계 규칙은 CBT에서 고정합니다.
+              p(t) = min(90%, 9% × 계수^(t−1)). t는 각 플레이어의 주사위 행동
+              횟수.
             </p>
           </details>
-          <p class="proposal-note">
-            실제 적용 전에는 초반 종료율과 평균 플레이 시간을 함께 확인해 계수를
-            조정합니다.
-          </p>
+          <div class="proposal-two-col proposal-mini-panels">
+            <div>
+              <h3>초반 플레이 기회 확대</h3>
+              <p>
+                90% 스킬은 9%에서 시작하고, 최상위 등급도 5턴에는 29.9%로
+                제한됩니다. 연쇄 발동을 줄여 주사위와 땅 운영으로 대응할 기회를
+                늘리고자 합니다.
+              </p>
+            </div>
+            <div>
+              <h3>후반 보유 가치 유지</h3>
+              <p>
+                최상위 등급은 9턴에 본래 확률인 90%에 도달합니다. 초반
+                진입장벽을 낮추면서도 아이템을 수집하고 육성할 동기는 유지하고자
+                합니다.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section
@@ -329,48 +386,67 @@ onUnmounted(() => observer?.disconnect());
           aria-labelledby="economy-title"
         >
           <div class="proposal-sheet-meta">
-            <span>04 · 치장 거래소와 재화 회수</span>
+            <span>04 · 순수 치장 거래소와 재화 회수</span>
           </div>
           <h2 id="economy-title">
-            중복 재화를 활용할 방법을 만들고,<br />치장 수집을 새로운 결제
-            동기로 연결합니다.
+            성능 코스튬의 매출을 유지하면서,<br />순수 치장으로 수익 구조를
+            넓힙니다.
           </h2>
+          <p class="proposal-lead">
+            기존 코스튬에는 전투 스킬이 결합되어 있어, 그대로 거래 대상에 넣으면
+            성능 과금 구조와 충돌합니다. 시즌 서버에서 이미 사용 중인 외형 스킨
+            개념을 확장해, 능력치를 바꾸지 않는 치장만 거래·강화 대상으로
+            분리했습니다.
+          </p>
+          <div class="proposal-comparison">
+            <div>
+              <span>기존 성능 코스튬</span
+              ><strong>스킬·능력치와 뽑기·이벤트 유지</strong>
+              <p>거래소 대상에서 제외</p>
+            </div>
+            <div>
+              <span>별도 순수 치장 슬롯</span
+              ><strong>기존 성능 유지 · 외형만 교체</strong>
+              <p>외형 투영·주사위·랜드마크 거래 및 강화</p>
+            </div>
+          </div>
           <ol class="proposal-flow economy-flow">
             <li>
-              <h3>재화 획득</h3>
+              <h3>중복 자산 전환</h3>
               <p>
-                플레이·패스 보상과 구형 중복 조각 분해로 전용 토큰을 얻습니다.
+                기존 합성·강화 소모처에 더해, 구형 카드와 중복 행운아이템을 전용
+                토큰으로 전환합니다.
               </p>
             </li>
             <li>
-              <h3>치장 거래</h3>
+              <h3>제한적 거래</h3>
               <p>
-                정해진 가격 범위 안에서 치장 아이템을 거래하고, 수수료를
-                부과합니다.
-              </p>
-            </li>
-            <li>
-              <h3>강화 · 소각</h3>
-              <p>
-                토큰과 중복 재료를 사용해 외형·연출을 강화하며 재화를
+                익명 거래소에 상·하한가를 적용하고, 수수료 15–20%로 재화를
                 회수합니다.
+              </p>
+            </li>
+            <li>
+              <h3>치장 강화 · 소각</h3>
+              <p>
+                토큰과 중복 치장 재료를 소모해 주사위 궤적, 건설 연출,
+                세리머니를 강화합니다.
               </p>
             </li>
           </ol>
           <div
             class="proposal-table-scroll"
             role="region"
-            aria-label="치장 카테고리와 구매 유인"
+            aria-label="순수 치장 상품과 성능 분리 기준"
             tabindex="0"
           >
             <table class="proposal-table">
               <caption class="sr-only">
-                치장 아이템과 수집 보상
+                성능 코스튬과 분리한 치장 상품
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">카테고리</th>
-                  <th scope="col">거래 대상</th>
+                  <th scope="col">치장 상품</th>
+                  <th scope="col">성능과의 분리 기준</th>
                   <th scope="col">강화 내용</th>
                   <th scope="col">수집 보상</th>
                 </tr>
@@ -386,9 +462,10 @@ onUnmounted(() => observer?.disconnect());
             </table>
           </div>
           <p class="proposal-lead proposal-closing">
-            치장 패스와 확정형 패키지로 수익을 확보하되, 전투 성능에 직접 영향을
-            주는 혜택은 배제합니다. 거래 토큰의 직접 판매와 현금화는 허용하지
-            않는 방향으로 설계했습니다.
+            기존 성능 상품의 매출을 유지하면서, 무·소과금 유저에게 저단가 치장
+            패스와 수집 목표를 제공합니다. 중복 자산을 새로운 소비로 연결하되,
+            거래 토큰의 직접 판매와 현금화는 허용하지 않는 방향으로
+            설계했습니다.
           </p>
         </section>
 
@@ -407,15 +484,7 @@ onUnmounted(() => observer?.disconnect());
           <div class="proposal-risk-list">
             <div v-for="risk in liveRisks" :key="risk.title">
               <div>
-                <h3>
-                  <a
-                    v-if="risk.source"
-                    :href="risk.source"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{ risk.title }} ↗</a
-                  ><template v-else>{{ risk.title }}</template>
-                </h3>
+                <h3>{{ risk.title }}</h3>
                 <p>{{ risk.risk }}</p>
               </div>
               <div>

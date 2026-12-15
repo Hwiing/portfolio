@@ -1,11 +1,53 @@
 export const proposalSections = [
   { id: "summary", title: "표지 · 핵심 요약" },
   { id: "diagnosis", title: "현황 · 문제 정의" },
-  { id: "balance", title: "시즌제 밸런스" },
+  { id: "balance", title: "시즌 서버 개선" },
   { id: "economy", title: "치장 순환 경제" },
   { id: "operations", title: "리스크 · 로드맵" },
   { id: "metrics", title: "기대 지표 · 검증" },
   { id: "data", title: "데이터 기반 운영" },
+];
+
+export const observedSkillExamples = [
+  {
+    trigger: "상대 독점 경고 시 감옥 속박 · 1회",
+    activation: "95%",
+    acquisition: "0.6900%",
+  },
+  {
+    trigger: "출발지 건설 시 통행료 2배·배수 잠금",
+    activation: "90%",
+    acquisition: "0.6900%",
+  },
+  {
+    trigger: "첫 주사위에서 더블 발생",
+    activation: "90%",
+    acquisition: "6.2160%",
+  },
+];
+
+export const skillCounterChain = [
+  "끌어당김",
+  "끌어당김 방어",
+  "방어 무력화",
+  "강제이동 방어",
+  "붙잡기",
+  "강제이동·붙잡기 방어",
+  "소환수 이동",
+  "소환수 방어",
+  "소환수 이동 취소",
+  "쉴드",
+  "감옥 속박",
+  "슈퍼 쉴드",
+  "장미 대지",
+  "각성 슈퍼쉴드·장미대지2",
+  "자이로 드로우",
+  "자이로 취소",
+  "걸어서 이동",
+  "스위치 방어",
+  "날씨",
+  "날씨 흐림",
+  "날씨 맑음",
 ];
 
 export const probabilityTiers = [
@@ -22,7 +64,7 @@ export const probabilityTiers = [
     dash: "10 4",
   },
   {
-    name: "최상위 (S+ / 신화)",
+    name: "최상위 (진화+코스튬)",
     rate: 1.35,
     color: "#29251b",
     dash: "",
@@ -64,22 +106,22 @@ export const proposalKpis = [
 
 export const cosmeticCategories = [
   {
-    name: "주사위 디자인",
-    item: "시즌 스킨 · 게이지 바 테마",
+    name: "외형 투영 스킨",
+    item: "성능 코스튬 위에 덧씌우는 별도 외형 슬롯",
+    sink: "전용 오라 · 승리 세리머니 · 보이스",
+    reward: "명예 칭호 · 로비 배경 · 움직이는 이모티콘",
+  },
+  {
+    name: "주사위 외형 · 연출",
+    item: "능력치 없는 스킨 · 게이지 바 테마",
     sink: "투척 궤적·전용 효과음 해금",
-    reward: "시즌 패스 경험치 보너스 (예: 5%)",
+    reward: "치장 패스 경험치 보너스 · 예: 5%",
   },
   {
     name: "랜드마크 외형",
-    item: "사이버펑크 · 한옥 건물 스킨",
-    sink: "건설 시 전용 3D 연출 추가",
-    reward: "전용 건설 마크·로비 배경",
-  },
-  {
-    name: "코스튬 · 감정표현",
-    item: "캐릭터 스킨 · 승리 세리머니",
-    sink: "프로필 테두리·말풍선 장식 강화",
-    reward: "명예 칭호·한정 움직이는 이모티콘",
+    item: "통행료·방어 효과와 무관한 건물 테마",
+    sink: "3D 건설 연출 · 독점 경고 애니메이션",
+    reward: "치장 전용 재화 보너스 · 건설 마크",
   },
 ];
 
@@ -97,14 +139,12 @@ export const liveRisks = [
     controls:
       "다이아와 거래 토큰 분리 · 직접 현금 구매·환전 불가 · 거래 가능 품목 제한",
     gate: "토큰 분리만으로 심의 요건이 충족되는 것은 아니므로, 패스 보상과 조각 전환까지 포함해 출시 전 검토합니다.",
-    source:
-      "https://www.law.go.kr/LSW/schlPubRulInfoP.do?chrClsCd=&schlPubRulSeq=2200000127949",
   },
   {
     title: "기존 과금 유저 반발",
     risk: "보유 성능 자산 가치 하락과 기존 매출 잠식",
     controls:
-      "일반·랭킹전 스펙과 보상 유지 · 시즌 모드 분리 · 상위 명예 보상 제공",
+      "일반·랭킹전 스펙과 보상 유지 · 별도 시즌 테마로 검증 · 명예 보상 제공",
     gate: "일반 모드의 결제자 수와 객단가를 확인하고, 기존 매출이 하락하면 확대를 보류합니다.",
   },
 ];
@@ -112,8 +152,8 @@ export const liveRisks = [
 export const roadmap = [
   {
     month: "01",
-    title: "시즌 모드 CBT",
-    desc: "복귀·신규 유저를 대상으로 초반 파산과 종료 턴을 확인하고 복리 계수를 조정합니다.",
+    title: "신규 시즌 테마 CBT",
+    desc: "기존 시즌 서버에서 복리 확률 규칙을 시험하고, 초반 종료율과 기존 시즌 대비 잔존율을 비교합니다.",
     metric: "D1 · D7 잔존율 / 1–2턴 종료율",
   },
   {
