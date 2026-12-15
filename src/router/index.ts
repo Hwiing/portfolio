@@ -8,6 +8,11 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     { path: "/", name: "home", component: HomeView },
+    {
+      path: "/games/modoo-marble",
+      name: "modoo-marble",
+      component: () => import("../views/GameProposalView.vue"),
+    },
     ...projects.map((project) => ({
       path: `/projects/${project.id}`,
       name: project.id,
@@ -23,10 +28,14 @@ const router = createRouter({
 });
 
 router.afterEach((to) => {
+  if (to.name === "modoo-marble") {
+    document.title = "모두의마블 게임 분석서 · HWIING 포트폴리오";
+    return;
+  }
   const project = projects.find((item) => item.id === to.name);
   document.title = project
     ? `${project.shortTitle} · HWIING 포트폴리오`
-    : "HWIING 포트폴리오 · AI & ML";
+    : "HWIING 포트폴리오 · 게임 사업 & AI·ML";
 });
 
 export default router;

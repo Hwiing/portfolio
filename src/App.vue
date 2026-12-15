@@ -86,6 +86,12 @@ function focusMain() {
           >홈</RouterLink
         >
         <RouterLink
+          to="/games/modoo-marble"
+          :class="{ selected: route.name === 'modoo-marble' }"
+          :aria-current="route.name === 'modoo-marble' ? 'page' : undefined"
+          >모두의마블</RouterLink
+        >
+        <RouterLink
           v-for="project in projects"
           :key="project.id"
           :to="`/projects/${project.id}`"

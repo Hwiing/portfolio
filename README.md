@@ -5,6 +5,7 @@ AI·ML 프로젝트와 실제 서비스를 소개하는 Vue·TypeScript 포트�
 | 페이지      | 내용                              | 경로                   |
 | ----------- | --------------------------------- | ---------------------- |
 | 메인        | 프로젝트 검색·서비스 로고       | `/#/`                  |
+| 모두의마블 | 시즌제 밸런스·치장 경제·리스크·KPI 7개 섹션 제안서 | `/#/games/modoo-marble` |
 | 자연어 검색 | 학습 과정·실험 지표·운영 화면 1장 | `/#/projects/dongne`   |
 | 손글씨 인식 | 모델 개선·실험 지표·운영 화면 2장 | `/#/projects/nonhee`   |
 | 정보 구조화 | 구현 과정·실험 지표·화면 캡처     | `/#/projects/evidence` |
@@ -55,3 +56,6 @@ npm run preview
 ## 글꼴
 
 네이버 마루부리 Regular·Bold 원본 WOFF2를 `public/fonts/`에서 제공합니다. [원 배포처](https://hangeul.naver.com/font), [라이선스](public/fonts/OFL.txt). 기존 `maruburi.zip`은 보존하고 Git에서 제외했습니다.
+- `src/views/GameProposalView.vue`: 모두의마블 게임 사업 제안서, 턴별 복리 확률 그래프와 목차 이동.
+- `src/data/gameProposal.ts`: 제안서 KPI·복리 계수·치장·리스크·로드맵 데이터. 내부 실측이 아닌 설계 가정이며 현황 리뷰는 추가 검증 필요.
+- `src/proposal.css`: 메인 게임 분석서 배너와 반응형 제안서 레이아웃.
