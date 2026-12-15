@@ -26,7 +26,7 @@ const cmp = (n: number, claim_quote: string) => ({
 })
 const example = {
   reviewId: 'design-current', title: '립 컬러 광고 · 디자인 예시', adText: ad, requester: '디자인 예시', format: 'IMAGE', status: 'COMPLETED', createdAt: '2026-11-30T05:20:00Z', findings: [],
-  image: { url: '/naverwebtoon/service-assets/evidence/campaigns/landscape/rose-lipstick.webp', name: 'rose-lipstick.webp', width: 1600, height: 800 },
+  image: { url: '/portfolio/service-assets/evidence/campaigns/landscape/rose-lipstick.webp', name: 'rose-lipstick.webp', width: 1600, height: 800 },
   ai: { id: 'design-current', status: 'awaiting_human', input: { ad, materials: '', answers: {}, question_round: 0, cutoff: '2026-11-30' }, events: [],
     dialogue: [{ who: 'ai', text: '원고에서 살펴볼 쟁점 3개를 연결했어요. 관련 심결례는 쟁점 카드에서 열 수 있어요.', at: '2026-11-30T05:24:00Z' }],
     result: { ledger: { claims: [], conditions: [] }, questions: [], opinion: {
@@ -42,7 +42,7 @@ const asking = { ...example, ai: { ...example.ai!, status: 'awaiting_answers', i
 const answered = { ...example, answerLog: [{ key: 'qa1', card: 'C1', text: '시험성적서는 7일 착용 시험 기준이고, 실제 사용 조건은 각주에 적었어요.', state: 'processed' }, { key: 'qa2', card: 'C2', text: '건성·지성·복합성 피부 30명에게만 시험했어요.', state: 'processed' }],
   ai: { ...example.ai!, input: { ...example.ai!.input, materials: '[자료]\n립 틴트 신제품 · 인스타그램 피드 광고 · 20~30대 여성 대상\n\n광고 이미지 관찰 정보(호스트 제공):\n(생략)', answers: { qa1: '시험성적서는 7일 착용 시험 기준이고, 실제 사용 조건은 각주에 적었어요.', qa2: '건성·지성·복합성 피부 30명에게만 시험했어요.' }, answer_basis: { qa1: 'confirmed', qa2: 'assumed' }, material_files: [{ name: '지속력_시험성적서.pdf' }, { name: '캠페인_기획안.pptx' }] } } } as unknown as Review
 const waiting = { ...example, status: 'PENDING', ai: { id: '', status: 'queued', input: { ad, materials: '', answers: {}, question_round: 0, cutoff: '' }, events: [] } } as unknown as Review
-const failed = { ...example, status: 'FAILED', ai: undefined, failureReason: '이미지 분석 실패. 선명한 원본으로 다시 요청해 주세요.', images: [example.image!, { url: '/naverwebtoon/service-assets/evidence/campaigns/landscape/juicy-lip.webp', name: 'juicy-lip.webp', width: 1600, height: 800 }] } as unknown as Review
+const failed = { ...example, status: 'FAILED', ai: undefined, failureReason: '이미지 분석 실패. 선명한 원본으로 다시 요청해 주세요.', images: [example.image!, { url: '/portfolio/service-assets/evidence/campaigns/landscape/juicy-lip.webp', name: 'juicy-lip.webp', width: 1600, height: 800 }] } as unknown as Review
 
 const comparison = (n: number, extra: Record<string, unknown> = {}) => ({
   case_id: `design-case-${n}`, doc_id: `design-doc-${n}`, number: `예시-${n}`, title: n === 1 ? '지속 시간을 강조한 성능 표현 (디자인 예시)' : '사용 대상 범위를 넓힌 효능 표현 (디자인 예시)', date: '2025-01-01', source_url: null, quote: '', rank: n,

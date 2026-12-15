@@ -3,19 +3,31 @@
   gap: 12px;
 }
 .project-snapshot {
-  aspect-ratio: 288 / 375;
-  border: 1px solid #e8e8e8;
-  border-radius: 4px;
-  background: #f6f8f3;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--accent-soft);
   overflow: hidden;
 }
 .project-snapshot img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 48%;
+  height: 48%;
+  max-width: 144px;
+  max-height: 144px;
+  object-fit: contain;
   object-position: center;
+  border-radius: 10px;
   transition: transform 0.25s ease;
+}
+.service-wordmark {
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  font-size: clamp(19px, 2.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
 }
 .project-card:hover .project-snapshot img {
   transform: scale(1.015);
@@ -57,13 +69,13 @@
 }
 .main-nav > a.selected,
 .main-nav > a:hover {
-  color: #006b32;
+  color: #6b4d00;
 }
 .main-nav > a.home-tab.selected {
-  color: #06321c;
+  color: #322606;
 }
 .search-form input::placeholder {
-  color: #626b64;
+  color: #6b6862;
 }
 .problem-section {
   scroll-margin-top: 80px;
@@ -77,7 +89,7 @@
 }
 .problem-section > p:not(.project-context) {
   max-width: 1040px;
-  color: #28392f;
+  color: #393428;
   font-size: 16px;
   line-height: 2.1;
   margin-top: 19px;
@@ -85,7 +97,7 @@
 }
 .project-context {
   font-size: 12px;
-  color: #425246;
+  color: #524d42;
   margin-top: 15px;
   line-height: 1.8;
 }
@@ -104,10 +116,10 @@
   align-self: start;
 }
 .service-snapshot {
-  border: 1px solid #e2e8dc;
+  border: 1px solid #e8e5dc;
   border-radius: 5px;
   overflow: hidden;
-  background: #f8faf5;
+  background: #faf9f5;
 }
 .service-snapshot img {
   display: block;
@@ -116,10 +128,10 @@
   cursor: zoom-in;
 }
 .service-experience {
-  border: 1px solid #dce5d5;
+  border: 1px solid #e5e0d5;
   border-radius: 5px;
   overflow: hidden;
-  background: #f7f9f4;
+  background: #f9f8f4;
 }
 .service-window-bar {
   display: flex;
@@ -127,13 +139,13 @@
   gap: 15px;
   padding: 13px 17px;
   min-height: 44px;
-  border-bottom: 1px solid #dce5d5;
+  border-bottom: 1px solid #e5e0d5;
   font-size: 12px;
-  color: #87987b;
+  color: #98907b;
 }
 .service-window-bar > a {
   margin-left: auto;
-  color: #4c7841;
+  color: #786841;
   font-size: 12px;
 }
 .service-window-bar > a:hover {
@@ -147,7 +159,7 @@
   display: block;
   width: 7px;
   height: 7px;
-  border: 1px solid #cbd8c0;
+  border: 1px solid #d8d1c0;
   border-radius: 50%;
 }
 .service-experience iframe {
@@ -159,13 +171,13 @@
 }
 .technical-demo {
   margin-top: 24px;
-  border: 1px solid #e3eadc;
+  border: 1px solid #eae6dc;
   border-radius: 4px;
   padding: 15px 19px;
 }
 .technical-demo > summary {
   font-size: 13px;
-  color: #6e8b5c;
+  color: #8b7e5c;
   line-height: 1.9;
   cursor: pointer;
 }
@@ -176,7 +188,7 @@
   font-size: 15px;
   line-height: 2;
   max-width: 1060px;
-  color: #28392f;
+  color: #393428;
   word-break: keep-all;
   margin: -5px 0 26px;
 }
@@ -190,7 +202,7 @@
   padding: 0 0.14em;
   background: linear-gradient(
     transparent 48%,
-    #d1f69c 48% 94%,
+    #ffe373 48% 94%,
     transparent 94%
   );
   box-decoration-break: clone;
@@ -200,47 +212,47 @@
 .case-links,
 .research-metrics span,
 .next-case > span {
-  color: #425246;
+  color: #524d42;
 }
 .implementation-grid p,
 .research-table td {
-  color: #28392f;
+  color: #393428;
 }
 .implementation-grid p {
   font-size: 15px;
 }
 .implementation-grid > div {
-  border-color: #b4c9ae;
+  border-color: #c9c1ae;
 }
 .research-metrics {
-  border-color: #b8cbb4;
+  border-color: #cbc4b4;
 }
 .research-metrics strong {
-  color: #07552c;
+  color: #553f07;
 }
 .research-metrics span {
   font-size: 13px;
 }
 .study-tabs > button {
-  color: #46514b;
+  color: #514e46;
 }
 .study-tabs > button.active {
-  color: #07552c;
+  color: #553f07;
   font-weight: 700;
 }
 .study-condition,
 .study-footnote p,
 .chart-row > span,
 .chart-row > strong {
-  color: #46554b;
+  color: #555146;
 }
 .study-condition,
 .study-footnote p {
   font-size: 13px;
 }
 .research-table th {
-  color: #23392b;
-  background: #edf3e8;
+  color: #393323;
+  background: #f3f0e8;
   font-size: 13px;
 }
 .research-table td,
@@ -248,18 +260,18 @@
   font-size: 13px;
 }
 .bar-track i {
-  background: #52854b;
+  background: #85754b;
 }
 .chart-row:last-child .bar-track i {
-  background: #00853e;
+  background: #855f00;
 }
 .site-footer,
 .footer-top button,
 .footer-brand {
-  color: #4a584d;
+  color: #58544a;
 }
 .next-case > strong {
-  color: #146333;
+  color: #634d14;
   font-weight: 700;
 }
 @media (max-width: 850px) {

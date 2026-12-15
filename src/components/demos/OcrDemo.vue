@@ -47,7 +47,7 @@ function selectExample(index: number) {
                 height="43"
                 patternUnits="userSpaceOnUse"
               >
-                <path d="M0 42.5H440" stroke="#d9dccc" stroke-width="1" />
+                <path d="M0 42.5H440" stroke="#dcd7cc" stroke-width="1" />
               </pattern>
             </defs>
             <rect width="440" height="210" fill="url(#notebook-lines)" />

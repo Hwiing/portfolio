@@ -101,7 +101,7 @@ function focusMain() {
     <div class="footer-top">
       <RouterLink to="/" class="footer-brand">HWIING</RouterLink
       ><a
-        href="https://github.com/Hwiing/naverwebtoon"
+        href="https://github.com/Hwiing/portfolio"
         target="_blank"
         rel="noopener noreferrer"
         >GitHub 저장소</a

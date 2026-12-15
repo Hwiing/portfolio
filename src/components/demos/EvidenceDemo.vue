@@ -58,7 +58,7 @@ function selectCase(id: string) {
           v-model="query"
           maxlength="300"
           required
-        /><button class="button button-green" type="submit">근거 찾기</button>
+        /><button class="button button-accent" type="submit">근거 찾기</button>
       </div>
     </form>
     <div class="preset-row">

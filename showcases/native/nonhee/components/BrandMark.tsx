@@ -8,7 +8,7 @@ export function BrandMark({
   return (
     <img
       className="brand-mark"
-      src="/naverwebtoon/service-assets/nonhee/brand/pen-nib-logo-v4.png"
+      src="/portfolio/service-assets/nonhee/brand/pen-nib-logo-v4.png"
       width={size}
       height={size}
       alt={decorative ? '' : '논희 펜촉 로고'}

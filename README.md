@@ -1,16 +1,16 @@
 # HWIING 포트폴리오
 
-네이버웹툰의 작품 목록을 참고한 Vue·TypeScript 포트폴리오. 마루부리 폰트를 직접 제공하며 GitHub Pages에 배포합니다.
+AI·ML 프로젝트와 실제 서비스를 소개하는 Vue·TypeScript 포트폴리오. 노란색 테마와 서비스 로고 중심의 프로젝트 목록을 제공합니다. 마루부리 폰트를 직접 제공하며 GitHub Pages에 배포합니다.
 
 | 페이지      | 내용                              | 경로                   |
 | ----------- | --------------------------------- | ---------------------- |
-| 메인        | 프로젝트 검색·포스터 썸네일       | `/#/`                  |
+| 메인        | 프로젝트 검색·서비스 로고       | `/#/`                  |
 | 자연어 검색 | 학습 과정·실험 지표·운영 화면 1장 | `/#/projects/dongne`   |
 | 손글씨 인식 | 모델 개선·실험 지표·운영 화면 2장 | `/#/projects/nonhee`   |
 | 정보 구조화 | 구현 과정·실험 지표·화면 캡처     | `/#/projects/evidence` |
 | 선박 식별   | 피처 설계·검색과 랭킹 실험 결과   | `/#/projects/vessel`   |
 
-<https://hwiing.github.io/naverwebtoon/>
+<https://hwiing.github.io/portfolio/>
 
 ## 실행
 
@@ -24,7 +24,7 @@ npm run build
 npm run preview
 ```
 
-로컬 주소의 `/naverwebtoon/`에 접속합니다. Hash 라우터로 상세 URL 직접 접속·새로고침을 지원합니다. `main` 푸시 후 `.github/workflows/deploy-pages.yml`이 타입 검사·빌드·GitHub Pages 배포를 실행합니다.
+로컬 주소의 `/portfolio/`에 접속합니다. Hash 라우터로 상세 URL 직접 접속·새로고침을 지원합니다. `main` 푸시 후 `.github/workflows/deploy-pages.yml`이 타입 검사·빌드·GitHub Pages 배포를 실행합니다.
 
 상세페이지는 문제 정의 → 구현 과정 → 실험 결과 순서입니다. 동네클라우드와 논희는 사용자가 제공한 실제 서비스 캡처를 사용하며, 이미지를 누르면 원본을 볼 수 있습니다. 기능 체험과 iframe은 상세페이지에서 제거했습니다. 페이지 이동은 스크롤 애니메이션 없이 즉시 전환합니다.
 
@@ -41,7 +41,8 @@ npm run preview
 - `src/lib/`: 브라우저에서 실행되는 검색·CER·근거 선택·선박 매칭.
 - `showcases/`: 세 서비스의 기존 프론트 컴포넌트와 브라우저 예시 데이터 연결.
 - `public/screenshots/`: 서비스 화면 및 선박 매칭 화면 캡처.
-- `public/covers/`: 사용자가 제공한 프로젝트별 메인 포스터.
+- `public/service-assets/`: 메인 카드에 표시하는 서비스별 원본 로고. HarborAI는 텍스트 워드마크로 표시합니다.
+- `public/covers/`: 이전에 사용한 프로젝트별 포스터 원본.
 - `src/components/ServiceExperience.vue`: 서비스 화면 iframe과 별도 화면 링크.
 - `src/components/demos/`: 검색·CER·구조화 비교와 선박 매칭 UI.
 - `src/components/ResearchResults.vue`: 핵심 실험 지표·모델 구조도.

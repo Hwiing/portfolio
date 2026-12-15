@@ -13,7 +13,7 @@ import './reviewStatusPage.css'
 /* AI 결과가 아직 없거나(대기·문구 읽기) AI까지 가지 못하고 실패한 검토 (2026-11-30)
    실패 안내 = 에러 안내 · 브랜드 E2 (2026-12-02): Adchecky가 말하는 방식. 버튼은 다시 분석 · 원본 다시 올리기 · 삭제
    (담당자에게 맡기기는 뺌). 영어 내부 메시지는 '오류 정보' 안에만 */
-const SYMBOL = '/naverwebtoon/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg'
+const SYMBOL = '/portfolio/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg'
 
 export default function ReviewStatusPage({ r, onChange }: { r: Review; onChange: () => void }) {
   const nav = useNavigate()

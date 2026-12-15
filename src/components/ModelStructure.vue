@@ -253,7 +253,7 @@ defineProps<{ model: ModelStructure }>();
 }
 .model-stage-key h5,
 .model-stage-badge.lora-emphasis {
-  color: #087536;
+  color: #755608;
 }
 @media (max-width: 1050px) {
   .model-pipeline {

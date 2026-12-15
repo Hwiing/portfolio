@@ -331,7 +331,7 @@ export function Chat({ r, mode, claims, onJump, onChange }: { r: Review; mode: M
       aria-label="애드체키 대화">
       <div className="crx-resize" role="separator" aria-orientation="vertical" aria-label="대화창 너비 조절" aria-valuemin={DOCK_MIN} aria-valuemax={dock.max} aria-valuenow={dock.w}
         tabIndex={0} onPointerDown={dock.onPointerDown} onKeyDown={dock.onKeyDown} onDoubleClick={dock.reset} title="끌어서 너비 조절 · 두 번 누르면 원래대로" />
-      <div className="crx-chat-head"><img src="/naverwebtoon/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt="애드체키" /></div>
+      <div className="crx-chat-head"><img src="/portfolio/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt="애드체키" /></div>
       <div className="crx-thread">
         {thread.map((m, i) => (
           <div key={i} className={`crx-msg ${m.who}`}>

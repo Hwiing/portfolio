@@ -11,8 +11,7 @@ export interface Project {
   metric: string;
   role: string;
   context?: string;
-  thumbnail?: string;
-  thumbnailAlt?: string;
+  logo?: string;
   overview: string;
   problem: string;
   steps: { title: string; body: string }[];
@@ -26,8 +25,7 @@ export const projects: Project[] = [
     coverTitle: ["의도를 읽는", "작은 언어모델"],
     category: "자연어 처리",
     service: "dongne.cloud",
-    thumbnail: "covers/dongne.png",
-    thumbnailAlt: "동네클라우드 웹툰형 프로젝트 포스터",
+    logo: "service-assets/dongne/new_logo2.webp",
     url: "https://dongne.cloud",
     tags: ["Decoder-only", "Pre-training", "SFT", "Replay"],
     metric: "60M · 100M 모델 직접 사전학습",
@@ -60,8 +58,7 @@ export const projects: Project[] = [
     coverTitle: ["아이의 생각을", "온전히 읽다"],
     category: "비전 · 멀티모달",
     service: "nonhee.com",
-    thumbnail: "covers/nonhee.png",
-    thumbnailAlt: "논희 웹툰형 프로젝트 포스터",
+    logo: "service-assets/nonhee/brand/pen-nib-logo-v4.png",
     url: "https://nonhee.com",
     tags: ["Paddle VLM", "LoRA", "OCR", "CER"],
     metric: "문자 오류율 CER 43% → 7%",
@@ -94,8 +91,7 @@ export const projects: Project[] = [
     coverTitle: ["흩어진 근거를", "명확한 구조로"],
     category: "데이터 · 검색",
     service: "표시광고 검토 AI Agent",
-    thumbnail: "covers/evidence.png",
-    thumbnailAlt: "애드체키 웹툰형 프로젝트 포스터",
+    logo: "service-assets/evidence/brand/blue-mint/adchecky-symbol.svg",
     tags: ["Information Extraction", "PostgreSQL", "Evidence Retrieval"],
     metric: "BM25 · Vector · RRF · Top 3",
     summary:
@@ -127,8 +123,6 @@ export const projects: Project[] = [
     coverTitle: ["단서로 찾는", "단 하나의 선박"],
     category: "머신러닝 · 랭킹",
     service: "HarborAI",
-    thumbnail: "covers/vessel.png",
-    thumbnailAlt: "선박 식별 AI 모델 웹툰형 프로젝트 포스터",
     tags: ["Phonetic Matching", "Ranking", "Recall", "LightGBM"],
     metric: "Public 최고 0.95231",
     summary:

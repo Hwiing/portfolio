@@ -176,7 +176,7 @@ export default function ReviewWorkspace({ r, onChange, onCase, agentActions, sho
           {/* 분석 중 화면 (2026-12-02, 시안/검토 상세/분석 중 화면): R1 처음 분석 = 단계 + 카드 뼈대, R2 답변 반영 = 지난 카드 흐리게 + 띠, R3 대기 = 앞선 검토 안내.
               AI가 단계(current_step)를 주지 않으면 특정 단계를 짚지 않고 막대만 흐른다 */}
           {mode === 'running' && (r.ai!.status === 'queued'
-            ? <div className="rw-run-queue" role="status"><span className="rw-run-avatar"><img src="/naverwebtoon/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt="" /></span><div><b>다른 검토가 먼저 분석 중이에요</b><p>Adchecky는 검토를 한 번에 하나씩 해요. 차례가 오면 바로 시작해요.</p></div></div>
+            ? <div className="rw-run-queue" role="status"><span className="rw-run-avatar"><img src="/portfolio/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt="" /></span><div><b>다른 검토가 먼저 분석 중이에요</b><p>Adchecky는 검토를 한 번에 하나씩 해요. 차례가 오면 바로 시작해요.</p></div></div>
             : claims.length
               ? <p className="rw-run-band" role="status"><span className="rw-run-spin" aria-hidden="true" />답변을 반영해 다시 보고 있어요 · 끝나면 결과가 바뀌어요</p>
               : <div role="status" aria-label="광고와 근거를 살펴보고 있어요"><ol className="rw-run-steps">{['광고 문구 확인', '법령·심결례 찾기', '판단 정리'].map(s => <li key={s}>{s}</li>)}</ol><div className="rw-run-bar" aria-hidden="true" />{[0, 1].map(i => <div className="rw-skel" key={i} aria-hidden="true"><b /><i /><i /></div>)}</div>)}

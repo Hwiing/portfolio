@@ -66,7 +66,7 @@ export default function Layout({ previewCounts }: { previewCounts?: MenuCounts }
   return (
     <div className="shell" ref={shell}>
       <aside className="side">
-        <Link to="/home" className="side-logo" aria-label={`${BRAND.name} 홈`}><img className="side-compact-logo" src="/naverwebtoon/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt=""/><img className="logo-lockup" src="/naverwebtoon/service-assets/evidence/brand/blue-mint/adchecky-logo-en-inverse.svg" alt={BRAND.name} /></Link>
+        <Link to="/home" className="side-logo" aria-label={`${BRAND.name} 홈`}><img className="side-compact-logo" src="/portfolio/service-assets/evidence/brand/blue-mint/adchecky-symbol.svg" alt=""/><img className="logo-lockup" src="/portfolio/service-assets/evidence/brand/blue-mint/adchecky-logo-en-inverse.svg" alt={BRAND.name} /></Link>
 
         <nav className="side-menu" aria-label="주 메뉴">
           {reviewer ? (

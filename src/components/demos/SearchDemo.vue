@@ -51,7 +51,7 @@ function reset() {
           maxlength="300"
           placeholder="서울에서 무료로 할 수 있는 클라이밍"
           required
-        /><button class="button button-green" type="submit">검색</button>
+        /><button class="button button-accent" type="submit">검색</button>
       </div>
       <div class="query-options">
         <label class="check-label"

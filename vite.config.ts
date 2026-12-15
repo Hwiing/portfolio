@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
-  base: "/naverwebtoon/",
+  base: "/portfolio/",
   plugins: [vue(), react(), tailwindcss()],
   build: {
     rollupOptions: {
