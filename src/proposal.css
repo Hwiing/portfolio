@@ -10,27 +10,16 @@
   isolation: isolate;
   overflow: hidden;
   padding: 38px 42px;
-  min-height: 248px;
+  min-height: 168px;
   border: 1px solid #ddbc36;
   border-radius: 12px;
   background: var(--accent);
   color: var(--ink);
 }
-.game-eyebrow,
-.game-feature-tags,
 .game-feature-action,
 .proposal-sheet-meta,
-.proposal-overline,
-.proposal-index-label,
 .proposal-topline > span {
   font-family: Arial, sans-serif;
-}
-.game-eyebrow {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  margin-bottom: 16px;
 }
 .game-feature h2 {
   font-size: 32px;
@@ -46,11 +35,6 @@
   font-size: 15px;
   line-height: 1.9;
   margin-top: 12px;
-}
-.game-feature-tags {
-  display: block;
-  font-size: 12px;
-  margin-top: 20px;
 }
 .game-feature-action {
   display: inline-flex;
@@ -121,13 +105,6 @@
   gap: 5px;
   padding-top: 10px;
 }
-.proposal-index-label {
-  color: #786b4c;
-  font-size: 10px;
-  letter-spacing: 1.8px;
-  font-weight: 700;
-  margin: 0 0 15px 10px;
-}
 .proposal-index button {
   text-align: left;
   display: flex;
@@ -184,6 +161,7 @@
   margin-bottom: 28px;
 }
 .proposal-sheet h2 {
+  margin-bottom: 24px;
   font-size: clamp(23px, 2.35vw, 30px);
   line-height: 1.6;
   font-weight: 700;
@@ -202,7 +180,7 @@
   margin: 22px 0 12px;
 }
 .proposal-sheet p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.95;
   word-break: keep-all;
 }
@@ -220,11 +198,6 @@
 }
 .proposal-cover {
   background: linear-gradient(145deg, #fff4bd, #fffdf6 75%);
-}
-.proposal-overline {
-  font-size: 12px !important;
-  color: #6f5714;
-  margin-bottom: 18px;
 }
 .proposal-cover h1 {
   font-size: clamp(30px, 3.1vw, 43px);
@@ -276,20 +249,6 @@
 .proposal-triad h3 {
   margin-bottom: 9px;
 }
-.proposal-thesis {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  padding: 17px 20px;
-  margin-top: 26px;
-}
-.proposal-thesis > strong {
-  font-size: 12px;
-  flex-shrink: 0;
-  color: #6c5310;
-}
 .proposal-sheet .proposal-note {
   font-size: 11px;
   line-height: 1.9;
@@ -311,37 +270,12 @@
   border: 1px solid #e9e3d4;
   border-radius: 6px;
 }
-.review-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 14px 0;
-}
-.review-keywords > span {
-  background: #f4e9bf;
-  padding: 6px 9px;
-  font-size: 11px;
-  border-radius: 3px;
-}
-.proposal-evidence-status {
-  margin-top: 18px;
-  padding: 12px 0;
-  border-block: 1px dashed #d5cdb7;
-}
-.proposal-evidence-status > strong {
-  font-size: 11px;
-  color: #795e1d;
-}
-.proposal-evidence-status p {
-  font-size: 11px;
-  margin-top: 4px;
-}
 .proposal-funnel {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  margin: 0;
+  margin: 16px 0;
   padding: 0;
   list-style: none;
 }
@@ -375,14 +309,6 @@
 .proposal-problem-stack > div {
   padding: 15px 0 24px;
   border-bottom: 1px solid #e9e3d4;
-}
-.proposal-number {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: #947025;
-  margin-bottom: 8px;
-  font-weight: 700;
 }
 .proposal-problem-stack p {
   margin: 10px 0;
@@ -629,9 +555,6 @@
   padding: 21px 0;
   border-top: 1px solid #e6dfcd;
 }
-.proposal-risk-list .proposal-number {
-  margin-bottom: 3px;
-}
 .proposal-risk-list h3 {
   font-size: 14px;
   margin-bottom: 6px;
@@ -760,7 +683,6 @@
     margin-bottom: 20px;
     padding-top: 0;
   }
-  .proposal-index-label,
   .proposal-index p {
     display: none;
   }
@@ -784,15 +706,10 @@
   }
   .game-feature {
     padding: 25px 22px;
-    min-height: 280px;
+    min-height: 190px;
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
-  }
-  .game-eyebrow {
-    font-size: 9px;
-    letter-spacing: 1px;
-    margin-bottom: 13px;
   }
   .game-feature h2 {
     font-size: 25px;
@@ -804,10 +721,6 @@
   }
   .game-feature p {
     font-size: 12px;
-  }
-  .game-feature-tags {
-    font-size: 10px;
-    margin-top: 15px;
   }
   .game-feature-action {
     padding: 12px 15px;
@@ -863,7 +776,7 @@
     font-size: 15px;
   }
   .proposal-sheet p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .proposal-sheet .proposal-lead {
     font-size: 12px;
@@ -892,12 +805,6 @@
   }
   .proposal-triad h3 {
     margin-bottom: 6px;
-  }
-  .proposal-thesis {
-    flex-direction: column;
-    gap: 6px;
-    padding: 15px;
-    margin-top: 22px;
   }
   .proposal-sheet .proposal-note {
     font-size: 10px;

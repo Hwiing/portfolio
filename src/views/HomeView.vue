@@ -33,15 +33,7 @@ const showGameProposal = computed(
     >
       <RouterLink to="/games/modoo-marble" class="game-feature">
         <div>
-          <span class="game-eyebrow">GAME BUSINESS PROPOSAL · 01</span>
           <h2>모두의마블 <span>게임 분석서</span></h2>
-          <p>
-            복귀 유저가 다시 머무는 게임으로.<br />시즌제 밸런스 모드와 제한적
-            치장 순환 경제 제안
-          </p>
-          <span class="game-feature-tags"
-            >리텐션 개선 · BM 다각화 · 데이터 기반 운영</span
-          >
         </div>
         <span class="game-feature-action"
           >제안서 보기 <span aria-hidden="true">↗</span></span
